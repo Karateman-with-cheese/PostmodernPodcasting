@@ -423,6 +423,12 @@ h1 em
   padding: 1.25rem;
   vertical-align: top
 }
+.episode-table tbody tr {
+  height: 1px;
+}
+.episode-table tbody td {
+  height: 100%;
+}
 .episode-table thead th
 {
   background: #fffacb;
