@@ -37,7 +37,7 @@ function handleSignupSubmit(event) {
   const email = new FormData(form).get('email');
 
   if (message) {
-    message.textContent = `Thanks! ${email} has been added to the mailing list.<small>*For demonstraitive purposes only. No mailing list is actually present</small>`;
+    message.innerHTML = `Thanks! ${email} has been added to the mailing list.<small>*For demonstration purposes only. No mailing list is actually present.</small>`;
   }
   form.reset();
 }
