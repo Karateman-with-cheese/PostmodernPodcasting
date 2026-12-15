@@ -105,7 +105,7 @@ a:hover
 }
 .nav-links a[aria-current=page]
 {
-  padding: .5rem 0;  
+  padding: .5rem .85rem;
   text-decoration: underline;
   text-decoration-color: #D72C0A;
   text-decoration-thickness: 2px;
@@ -210,11 +210,17 @@ h1 em
   color: rgba(255,255,255,.075);
   font: 700 clamp(8rem,24vw,19rem)/1 var(--serif);
   letter-spacing: -.12em;
-  pointer-events: none
+  pointer-events: none;
+  z-index: 0
 }
 .hero-mark span
 {
   color: var(--yellow)
+}
+.hero .button 
+{
+  position: relative;
+  z-index: 1;
 }
 /* Main content width, feature sections, and episode teasers. */
 .page-shell
@@ -1077,5 +1083,94 @@ h3,
   .primary-nav .wordmark
   {
     align-items: center;
+  }
+}
+
+/* Mobile overflow corrections */
+@media (max-width: 600px) {
+  .primary-nav {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  .nav-links a {
+    flex: 0 1 auto;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .episode-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .episode-table th,
+  .episode-table td {
+    min-width: 0 !important;
+    padding: .55rem;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .episode-table tbody th,
+  .episode-table th:first-child,
+  .episode-table td:first-child {
+    width: 45px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .episode-table td:nth-child(2) {
+    width: 44%;
+  }
+
+  .episode-table td:last-child {
+    width: 44%;
+  }
+
+  .episode-table h3 {
+    font-size: 1.1rem;
+  }
+
+  .episode-table audio {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .signup-panel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .signup-panel form,
+  .form-row {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .form-row input,
+  .form-row button {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
   }
 }
